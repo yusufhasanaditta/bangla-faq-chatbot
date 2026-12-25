@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>নকশি বাজার সহায়তা</title>
+<style>
+  :root { --ink:#1d2b26; --paper:#f4f1e8; --leaf:#0b5d45; --line:#d5cfbd; --card:#fffdf7; }
+  * { box-sizing:border-box }
+  body { margin:0; height:100dvh; display:grid; grid-template:auto minmax(0,1fr) auto / minmax(0,1fr); background:var(--paper); color:var(--ink); font:17px/1.6 "Noto Sans Bengali","Nirmala UI",sans-serif }
+  header, form, #log { width:min(100%,720px); margin-inline:auto; padding:16px 20px }
+  header { border-bottom:1px solid var(--line) }
+  h1 { font-size:22px; margin:0 }
+  header p { margin:0; font-size:15px }
+  #log { overflow-y:auto; display:flex; flex-direction:column; gap:12px }
+  .msg { max-width:85%; padding:10px 14px; border-radius:6px; background:var(--card); border:1px solid var(--line); overflow-wrap:anywhere }
+  .me { align-self:flex-end; background:var(--leaf); border-color:var(--leaf); color:#fff }
+  .chips { display:flex; flex-wrap:wrap; gap:8px }
+  button, input { font:inherit; min-height:44px; border-radius:6px }
+  .chips button { background:none; border:1px solid var(--leaf); color:var(--leaf); padding:6px 12px; cursor:pointer; text-align:start }
+  .chips button:hover { background:#e3ebe0 }
+  form { display:flex; gap:8px; border-top:1px solid var(--line) }
+  input { flex:1; min-width:0; padding:8px 12px; border:1px solid #81877b; background:var(--card); color:inherit }
+  form button { border:0; background:var(--leaf); color:#fff; padding:8px 20px; cursor:pointer }
+  form button:hover { background:#084a37 }
+  :focus-visible { outline:3px solid #c0791b; outline-offset:2px }
+</style>
+</head>
+<body>
+<header><h1>নকশি বাজার সহায়তা</h1><p>ডেমো দোকান। বাংলা, Banglish বা English-এ লিখুন।</p></header>
+<main id="log" aria-live="polite"></main>
+<form id="form"><input id="question" aria-label="আপনার প্রশ্ন" placeholder="যেমন: delivery charge koto?" maxlength="500" autocomplete="off" autofocus><button>পাঠান</button></form>
+<script>
+const log = document.getElementById('log'), form = document.getElementById('form'), input = document.getElementById('question');
+function add(text, mine) {
+  const el = document.createElement('div');
+  el.className = mine ? 'msg me' : 'msg';
+  el.textContent = text;
+  log.append(el);
+  log.scrollTop = log.scrollHeight;
+}
+function addChips(items) {
+  const box = document.createElement('div');
+  box.className = 'chips';
+  for (const item of items) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.textContent = item;
+    chip.onclick = () => ask(item);
+    box.append(chip);
+  }
+  log.append(box);
+  log.scrollTop = log.scrollHeight;
+}
+async function ask(question) {
+  add(question, true);
+  try {
+    const res = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) });
+    const data = await res.json();
+    add(res.ok ? data.text : data.error);
+    if (data.suggestions?.length) addChips(data.suggestions);
+  } catch {
+    add('সার্ভারের সাথে যোগাযোগ করা যাচ্ছে না। app.py চালু আছে কি না দেখুন।');
+  }
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = '';
+  ask(question);
+};
+add('আসসালামু আলাইকুম! কী জানতে চান?');
+addChips(['ডেলিভারি চার্জ কত?', 'bkash e payment kora jabe?', 'পণ্য ফেরত দেওয়া যাবে?']);
+</script>
+</body>
+</html>
