@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": "web",
+  "functions": { "api/ask.py": { "includeFiles": "{app.py,data/faq.json,faqbot/**}", "maxDuration": 10 } },
+  "rewrites": [{ "source": "/ask", "destination": "/api/ask" }],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" } ] },
+    { "source": "/", "headers": [{ "key": "Vary", "value": "Accept" }] },
+    { "source": "/index.md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] }
+  ]
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bangla-faq-chatbot-yusuf.vercel.app/sitemap.xml

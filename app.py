@@ -12,6 +12,7 @@ from faqbot.engine import FaqBot
 ROOT = Path(__file__).parent
 MAX_BODY_BYTES = 8_192
 MAX_QUESTION_CHARS = 500
+ASK_PATHS = ("/ask", "/api/ask")  # the second one is used on Vercel
 JSON_TYPE = "application/json"
 
 
@@ -34,7 +35,7 @@ def make_handler(bot: FaqBot, page: bytes) -> type[BaseHTTPRequestHandler]:
             self._send(200, page, "text/html")
 
         def do_POST(self) -> None:
-            if self.path != "/ask":
+            if self.path not in ASK_PATHS:
                 return self._send_json(404, {"error": "Not found"})
             try:
                 size = int(self.headers.get("Content-Length", ""))

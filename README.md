@@ -4,6 +4,8 @@ An offline chatbot that answers a shop's common questions in Bangla, Banglish or
 
 ![Chat page answering Bangla and Banglish questions](docs/screenshot.png)
 
+**Live demo:** https://bangla-faq-chatbot-yusuf.vercel.app
+
 ## The problem
 
 Small online shops in Bangladesh answer the same questions all day: delivery charge, bKash, returns. Customers type them as "ডেলিভারি চার্জ কত?", "delivery charge koto" or "delibhari charge", and a simple keyword bot misses most of these.
@@ -45,6 +47,10 @@ In all three misses the bot said it did not know. The set is small and was writt
 
 - It treats each message separately and does not remember the conversation.
 - New wording for a topic may need another example question in `faq.json`.
+
+## Deploy
+
+`vercel deploy --prod` publishes `web/` and runs `api/ask.py` as a Python function. On the live demo, questions are sent to that function; the app does not store or log them. After changing the page text, run `python build_text.py web` to refresh `index.md` and `llms.txt`.
 
 ## Tests
 

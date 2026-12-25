@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
+<meta name="description" content="বাংলা, Banglish ও English বোঝে এমন FAQ চ্যাটবটের ডেমো। একটি কাল্পনিক দোকানের ডেলিভারি, পেমেন্ট ও রিটার্নের প্রশ্নের উত্তর দেয়।">
+<link rel="canonical" href="https://bangla-faq-chatbot-yusuf.vercel.app/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:title" content="নকশি বাজার সহায়তা">
+<meta property="og:description" content="বাংলা, Banglish ও English বোঝে এমন FAQ চ্যাটবটের ডেমো। একটি কাল্পনিক দোকানের ডেলিভারি, পেমেন্ট ও রিটার্নের প্রশ্নের উত্তর দেয়।">
+<meta property="og:url" content="https://bangla-faq-chatbot-yusuf.vercel.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"নকশি বাজার সহায়তা","url":"https://bangla-faq-chatbot-yusuf.vercel.app/","inLanguage":"bn","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"বাংলা, Banglish ও English বোঝে এমন FAQ চ্যাটবটের ডেমো। একটি কাল্পনিক দোকানের ডেলিভারি, পেমেন্ট ও রিটার্নের প্রশ্নের উত্তর দেয়।"}</script>
 <title>নকশি বাজার সহায়তা</title>
 <style>
   :root { --ink:#1d2b26; --paper:#f4f1e8; --leaf:#0b5d45; --line:#d5cfbd; --card:#fffdf7; }
@@ -13,6 +20,8 @@
   header { border-bottom:1px solid var(--line) }
   h1 { font-size:22px; margin:0 }
   header p { margin:0; font-size:15px }
+  summary { cursor:pointer; min-height:32px; color:var(--leaf) }
+  details a { color:var(--leaf) }
   #log { overflow-y:auto; display:flex; flex-direction:column; gap:12px }
   .msg { max-width:85%; padding:10px 14px; border-radius:6px; background:var(--card); border:1px solid var(--line); overflow-wrap:anywhere }
   .me { align-self:flex-end; background:var(--leaf); border-color:var(--leaf); color:#fff }
@@ -28,7 +37,11 @@
 </style>
 </head>
 <body>
-<header><h1>নকশি বাজার সহায়তা</h1><p>ডেমো দোকান। বাংলা, Banglish বা English-এ লিখুন।</p></header>
+<header data-text><h1>নকশি বাজার সহায়তা</h1><p>ডেমো দোকান। বাংলা, Banglish বা English-এ লিখুন।</p>
+<details><summary>এই ডেমো সম্পর্কে</summary>
+<p>দোকান, দাম ও কুপন সবই কাল্পনিক। বট আগে থেকে লেখা উত্তর খুঁজে দেয়, নিজে কিছু বানায় না। উত্তর জানা না থাকলে সেটাই বলে।</p>
+<p>ডেলিভারি, পেমেন্ট, ক্যাশ অন ডেলিভারি, রিটার্ন, রিফান্ড, সাইজ বদল, অর্ডার ট্র্যাক, অর্ডার বাতিল, ভাঙা পণ্য, খোলার সময় ও ছাড় নিয়ে প্রশ্ন করা যায়।</p>
+<p><a href="https://github.com/yusufhasanaditta/bangla-faq-chatbot">GitHub-এ কোড দেখুন</a></p></details></header>
 <main id="log" aria-live="polite"></main>
 <form id="form"><input id="question" aria-label="আপনার প্রশ্ন" placeholder="যেমন: delivery charge koto?" maxlength="500" autocomplete="off" autofocus><button>পাঠান</button></form>
 <script>

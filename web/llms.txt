@@ -1,0 +1,9 @@
+# নকশি বাজার সহায়তা
+
+> বাংলা, Banglish ও English বোঝে এমন FAQ চ্যাটবটের ডেমো। একটি কাল্পনিক দোকানের ডেলিভারি, পেমেন্ট ও রিটার্নের প্রশ্নের উত্তর দেয়।
+
+Base URL: https://bangla-faq-chatbot-yusuf.vercel.app/
+
+## Pages
+
+- [নকশি বাজার সহায়তা](https://bangla-faq-chatbot-yusuf.vercel.app/index.md): the full page as Markdown
